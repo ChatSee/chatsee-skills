@@ -1,8 +1,8 @@
 {
   "name": "chatsee-skills",
   "displayName": "ChatSee Skills",
-  "version": "1.1.0",
-  "description": "Monitor your AI agent with ChatSee and fix its failures, prompt-level and code-level, from your coding agent: telemetry setup, Guardian queries, remediations and structural code fixes over one MCP. Requires a ChatSee account.",
+  "version": "1.2.0",
+  "description": "Monitor your AI agent with ChatSee and fix its failures, prompt-level and code-level, from your coding agent: telemetry setup, Guardian queries, remediations and account sign-up, structural code fixes over one MCP. No ChatSee account yet? It can create one.",
   "author": {
     "name": "ChatSee",
     "url": "https://chatsee.ai"
