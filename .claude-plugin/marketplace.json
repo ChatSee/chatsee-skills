@@ -8,7 +8,7 @@
     {
       "name": "chatsee-skills",
       "source": "./",
-      "description": "Monitor and fix your AI agent from your coding agent: telemetry setup, Guardian queries, prompt remediations and code-level fixes over one ChatSee MCP. Requires a ChatSee account."
+      "description": "Monitor and fix your AI agent from your coding agent: telemetry setup, Guardian queries, prompt remediations and code-level fixes over one ChatSee MCP. No ChatSee account yet? It can create one from the editor."
     }
   ]
 }
