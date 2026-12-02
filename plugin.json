@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chatsee-skills",
+  "version": "1.2.1",
+  "description": "Monitor your AI agent with ChatSee and fix its failures, prompt-level and code-level, from your coding agent: telemetry setup, Guardian queries, remediations and account sign-up, structural code fixes over one MCP. No ChatSee account yet? It can create one.",
+  "author": {
+    "name": "ChatSee",
+    "url": "https://chatsee.ai"
+  },
+  "homepage": "https://chatsee.ai",
+  "repository": "https://github.com/ChatSee/chatsee-skills",
+  "license": "MIT",
+  "keywords": [
+    "chatsee",
+    "observability",
+    "agent-reliability",
+    "remediation",
+    "guardian",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ChatSee Skills",
+        "shortDescription": "Monitor your AI agent with ChatSee and fix its failures from your editor.",
+        "longDescription": "Monitor your AI agent with ChatSee and fix its failures, prompt-level and code-level, from your coding agent: telemetry setup, Guardian queries, remediations and account sign-up, structural code fixes over one MCP. No ChatSee account yet? It can create one.",
+        "developerName": "ChatSee",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "websiteURL": "https://chatsee.ai",
+        "supportURL": "https://github.com/ChatSee/chatsee-skills/issues",
+        "privacyPolicyURL": "https://www.chatsee.ai/privacy-policy",
+        "termsOfServiceURL": "https://www.chatsee.ai/terms-of-service",
+        "defaultPrompt": [
+          "What are the top errors for my agent in the last 24 hours?"
+        ],
+        "brandColor": "#5b21b6",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
