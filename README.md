@@ -1,10 +1,12 @@
-# ChatSee Skills for Claude Code
+# ChatSee Skills
 
-**Monitor your AI agent and fix its failures without leaving Claude Code.**
+**Monitor your AI agent and fix its failures without leaving your coding agent.**
+
+Works in Claude Code, GitHub Copilot (CLI and VS Code), OpenAI Codex, Cursor and Gemini CLI.
 
 [ChatSee](https://chatsee.ai) watches a deployed AI agent's real conversations and its
 **Guardian** finds what goes wrong: policy violations, incomplete answers, tool errors, loops.
-This plugin connects Claude Code to ChatSee so you can ask what is failing, apply the fixes
+This plugin connects your coding agent to ChatSee so you can ask what is failing, apply the fixes
 ChatSee has approved to your agent's prompt, and get code-level fixes proposed, all from your
 editor. No ChatSee account yet? The plugin can create one for you from the editor.
 
@@ -29,7 +31,7 @@ The MCP server provides six tools: `list_my_agents`, `ask_guardian`, `list_remed
 
 ## Install
 
-In Claude Code:
+### Claude Code
 
 ```
 /plugin marketplace add ChatSee/chatsee-skills
@@ -37,8 +39,40 @@ In Claude Code:
 ```
 
 Then sign in: run `/mcp`, choose **chatsee**, and select **Authenticate**. Your browser opens
-on ChatSee: sign in, click **Continue**, then **Allow**. Claude Code sees only the agents your
-ChatSee account can see. There is no ChatSee API key to set.
+on ChatSee: sign in, click **Continue**, then **Allow**.
+
+### GitHub Copilot CLI
+
+```
+copilot plugin marketplace add ChatSee/chatsee-skills
+copilot plugin install chatsee-skills@chatsee
+```
+
+The first time a skill calls ChatSee, Copilot opens your browser to sign in.
+
+### OpenAI Codex
+
+```
+codex plugin marketplace add ChatSee/chatsee-skills
+codex plugin add chatsee-skills@chatsee
+codex mcp login chatsee
+```
+
+### Cursor
+
+Install **ChatSee Skills** from the Cursor Marketplace, or add this repository as a plugin.
+Sign in to the **chatsee** MCP server from Cursor's MCP settings.
+
+### Gemini CLI
+
+```
+gemini extensions install https://github.com/ChatSee/chatsee-skills
+```
+
+Then run `/mcp auth chatsee` inside Gemini CLI.
+
+In every tool you sign in with your ChatSee account in the browser (OAuth); the coding agent
+sees only the agents your ChatSee account can see. There is no ChatSee API key to set.
 
 ## Try it
 
@@ -52,7 +86,7 @@ ChatSee account can see. There is no ChatSee API key to set.
 
 The plugin adds five skills (instructions for Claude, in Markdown) and one remote MCP server.
 It contains **no scripts, no hooks and no analytics**: nothing runs automatically, and nothing
-is collected about you or your Claude Code sessions.
+is collected about you or your coding sessions.
 
 | Part | What it does | What leaves your machine, and where to |
 |------|--------------|----------------------------------------|
