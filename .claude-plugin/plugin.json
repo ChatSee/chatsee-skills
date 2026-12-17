@@ -1,6 +1,6 @@
 {
   "name": "chatsee-skills",
-  "displayName": "ChatSee RSI Skills",
+  "displayName": "ChatSee Skills",
   "version": "1.2.1",
   "description": "Find and fix your AI agent's failures with ChatSee's Recursive Self-Improvement (RSI) skills. Point your coding agent at a deployed agent to set up telemetry and your ChatSee Guardian account, query the Guardian on what failed and why, then apply prompt or structural code fixes over one MCP server.",
   "author": {

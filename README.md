@@ -1,4 +1,4 @@
-# ChatSee RSI Skills
+# ChatSee Skills
 
 **Monitor your AI agent and fix its failures without leaving your coding agent.**
 

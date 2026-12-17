@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "scanner_version": "2.14.0",
+  "rules": [],
+  "fingerprints": [
+    {
+      "hash": "sha256:eb7986debcd52a2498f2bbd473ca9d18cd24d88159b9697dc957796e51cc8265",
+      "rule_id": "PE3",
+      "file": "SKILL.md",
+      "reason": "False positive: PE3 flags reading CHATSEE_API_URL / integration-check from .env, not credential access. Reviewed by ChatSee 2026-12-17."
+    },
+    {
+      "hash": "sha256:87ba960d5874eacdd993ffc09c79d824f7a6e530a9849cd5a8af3ea398fe4577",
+      "rule_id": "PE3",
+      "file": "SKILL.md",
+      "reason": "False positive: PE3 flags reading CHATSEE_API_URL / integration-check from .env, not credential access. Reviewed by ChatSee 2026-12-17."
+    },
+    {
+      "hash": "sha256:a8d854f15258a106dc829c105e24ceec7fa8ba05789d14ee3d30b145c978489b",
+      "rule_id": "PE3",
+      "file": "SKILL.md",
+      "reason": "False positive: PE3 flags reading CHATSEE_API_URL / integration-check from .env, not credential access. Reviewed by ChatSee 2026-12-17."
+    }
+  ]
+}
