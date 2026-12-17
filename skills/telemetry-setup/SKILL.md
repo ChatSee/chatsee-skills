@@ -76,8 +76,8 @@ The agent is identified by **`agent_id` + `tenant_id`**; no key is needed. Sendi
    `environment` this ChatSee serves, and the agents the signed-in person can reach, each with
    its `agent_id`. If it lists several agents, ask which one this code is — never pick. If the
    agent isn't listed, it hasn't been added to ChatSee yet (see *Getting the ids*). **Never
-   write a default environment** — a plausible guess silently sends production traffic to the
-   wrong place. If `list_my_agents` returns no `environment`, ask.
+   write a default environment** — a plausible guess sends production traffic to the wrong
+   place, with no error shown. If `list_my_agents` returns no `environment`, ask.
 
    Write the three values to the project's `.env` as `CHATSEE_AGENT_ID`, `CHATSEE_TENANT_ID`
    and `CHATSEE_ENV`. None of them is a secret.

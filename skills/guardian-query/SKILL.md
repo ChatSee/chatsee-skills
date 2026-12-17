@@ -36,7 +36,7 @@ automatically, and that gate is deliberate: skill 2 rewrites a production system
 So when the developer wants something fixed:
 - **prompt-level** → skill 2: it shows each remediation's status (Open, Proposed,
   In progress, Implemented), lets them approve the waiting ones, and applies the Implemented ones
-- **code-level** → skill 3, which needs no approval because it only proposes
+- **code-level** → skill 3, which only proposes a fix; applying it needs the developer's yes
 
 Say which of the two you are recommending and why, rather than jumping straight to a fix.
 
