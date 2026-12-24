@@ -23,13 +23,37 @@ Call the developer's AI agent the **agent under observation** (or "your agent"),
 Do one stage at a time, say in one line what just happened, and **end every message with the
 single recommended next step** as a yes/no question. Keep messages short.
 
-## 1. Already set up?
-- If the project's `.env` has `CHATSEE_AGENT_ID`, it is already connected: say so and stop.
-  Don't create a second organisation.
-- If the ChatSee MCP tools work (`list_my_agents` answers), the developer already has an
-  account: say which organisation you're signed in to and ask *"Use this organisation, or
-  create a new one?"* On "use it", offer skill 1 (telemetry-setup) and stop (a new agent in an
-  existing organisation is added in the portal: **Settings → Add agent**). On "new", go on.
+## 1. Check for an existing account first (always, before any question)
+Do these two checks, in this order, **before you ask the developer anything**. A request to
+"set up ChatSee" does not tell you the developer has no account: many already have one and
+are signed in.
+
+**Check A, the project.** If the project's `.env` has `CHATSEE_AGENT_ID`, it is already
+connected: say so and stop. Don't create a second organisation.
+
+**Check B, the account. Call the ChatSee MCP tool `list_my_agents` now.** This is an action,
+not a condition: make the call every time, even when you think the developer is new. If the
+tool is not in your tool list, search your tools for it (some editors load MCP tools only
+when asked) before you decide it is missing.
+
+- **It answers** (a list of agents, or an empty list): the developer already has an account
+  and is signed in. Say which organisation you're signed in to and ask *"Use this
+  organisation, or create a new one?"*, then wait for the answer.
+  - "Use it": offer skill 1 (telemetry-setup) and stop (a new agent in an existing
+    organisation is added in the portal: **Settings → Add agent**). Do **not** run the
+    sign-up in step 2.
+  - "New" (said explicitly by the developer): continue with step 2, with
+    `ACCOUNT_CHECK = "create-new"`.
+- **The tool is missing, or it says sign-in is needed** (not signed in, unauthorised, no
+  token): there is no account connected. Continue with step 2, with
+  `ACCOUNT_CHECK = "not-signed-in"`.
+- **Any other error** (timeout, server error): try once more. If it still fails, tell the
+  developer you could not check for an existing account and ask whether they already have
+  one, before creating anything.
+
+Never create an organisation without having made the `list_my_agents` call in this
+conversation. The sign-up in step 2 stops unless `ACCOUNT_CHECK` is set, and its value must
+be what the call actually showed, never a guess.
 
 ## 2. Ask three questions, one at a time, then create it
 Nothing is created until the developer has answered **all three**, each in its own message.
@@ -56,12 +80,16 @@ password on ChatSee's claim page.
 ### Create it
 Show the developer the command before running it. From the project root, run this with
 Python (standard library only; `python3` on macOS/Linux). Put the two names in as Python
-string literals, escaped. In bash pass it on stdin (`python - <<'PY' … PY`); in PowerShell
+string literals, escaped, and set `ACCOUNT_CHECK` to the result of check B in step 1. In bash pass it on stdin (`python - <<'PY' … PY`); in PowerShell
 pipe a here-string (`@' … '@ | python -`).
 
 ```python
 import json, pathlib, urllib.request, urllib.error
 ORG, AGENT = "<organisation>", "<agent name>"
+ACCOUNT_CHECK = "<not-signed-in|create-new>"  # what list_my_agents showed in step 1
+if ACCOUNT_CHECK not in ("not-signed-in", "create-new"):
+    raise SystemExit("Not creating an organisation: call the ChatSee MCP tool list_my_agents "
+                     "first (step 1). If it answers, the developer already has an account.")
 API = "https://app.chatsee.ai/api"
 req = urllib.request.Request(f"{API}/v1/connect/agent/signup", method="POST",
     headers={"Content-Type": "application/json"},
