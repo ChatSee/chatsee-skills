@@ -15,7 +15,14 @@ tracker = ChatseeTracker(
     tenant_id=os.environ["CHATSEE_TENANT_ID"],
     api_base_url=os.environ["CHATSEE_ENV"],   # never default this
     verify_ssl=True,                           # the SDK defaults to False: always pass True
-    redaction_enabled=False,
+    # PII redaction: masked in this process, before the turn is sent. List the content fields
+    # by name. Never "*": that also rewrites the ids above and ChatSee rejects every turn.
+    redaction_enabled=True,
+    redaction_fields_to_redact=[
+        "user_message", "bot_message", "interactions", "tool_call",
+        "tool_calls_details", "exception", "metadata", "system_prompt",
+    ],
+    redaction_classifiers_url="https://app.chatsee.ai/api/v1/redaction/fetch_classifiers",
 )
 
 

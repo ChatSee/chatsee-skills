@@ -40,7 +40,10 @@ Four calls, wrapped around one turn of the agent's existing loop:
 from chatsee import ChatseeTracker
 
 tracker = ChatseeTracker(agent_id=AGENT_ID, tenant_id=TENANT_ID,
-                         api_base_url=CHATSEE_ENV, verify_ssl=True)
+                         api_base_url=CHATSEE_ENV, verify_ssl=True,
+                         redaction_enabled=True,                    # see "PII redaction" below
+                         redaction_fields_to_redact=REDACT_FIELDS,
+                         redaction_classifiers_url=REDACTION_RULES_URL)
 
 tracker.start_turn(user_message=user_msg, system_prompt=system_prompt,
                    metadata={"model": model, "code_version": git_sha})
@@ -118,8 +121,42 @@ The agent is identified by **`agent_id` + `tenant_id`**; no key is needed. Sendi
 ⚠️ **`verify_ssl` defaults to `False`** in the SDK, and it suppresses the warning, so TLS
 certificates would go unchecked on real prompt traffic. Always pass `verify_ssl=True`.
 
-**PII redaction: leave it off for now.** Pass `redaction_enabled=False`. Turning it on today
-only prints a warning on every turn; mention to the developer that redaction exists.
+**PII redaction: turn it on, and list the content fields by name, never `"*"`.** With
+redaction on, the SDK downloads ChatSee's redaction rules and masks the matches in the agent's
+own process, **before** the conversation leaves it. Pass these three arguments together:
+
+```python
+REDACT_FIELDS = ["user_message", "bot_message", "interactions", "tool_call",
+                 "tool_calls_details", "exception", "metadata", "system_prompt"]
+REDACTION_RULES_URL = "https://app.chatsee.ai/api/v1/redaction/fetch_classifiers"
+
+redaction_enabled=True,
+redaction_fields_to_redact=REDACT_FIELDS,
+redaction_classifiers_url=REDACTION_RULES_URL,
+```
+
+- **Never pass `"*"`.** It means every field, so the SDK also runs the rules over the routing
+  ids (`tenant_id`, `agent_id`, `session_id`, `user_id`). A rule that matches a run of digits
+  rewrites part of an id, and ChatSee then rejects **every** turn with `400 "Invalid Tenant ID
+  format"`, silently: the agent keeps answering while ChatSee receives nothing. The list above
+  covers the messages, tool arguments and results, and leaves the ids untouched.
+- **Always pass `redaction_classifiers_url`.** Without it the SDK cannot download the rules: it
+  logs *"Failed to fetch redaction classifiers"* and sends the conversation **unmasked**. If
+  that warning appears when the agent runs, redaction is not working: say so, don't ignore it.
+- **What gets masked is decided by ChatSee's rules, not by this skill.** Today that is card
+  numbers (in full) and email addresses, phone numbers, Aadhaar and PAN numbers (partly, every
+  second character). Text with no digit and no "@" is never touched, so names and street
+  addresses are not masked. Tell the developer this in one line; don't promise more.
+
+**Show the developer it works** (no network send, nothing stored): after the edit, offer to
+run a one-off check with made-up data and show the before and after.
+
+```python
+sample = {"user_message": "my card is 4111 1111 1111 1111, email john.doe@example.com"}
+print(tracker.redact(sample))
+```
+
+If the output is unchanged, the rules did not load: check `redaction_classifiers_url`.
 
 **Always send `metadata`.** A free-form dict the SDK forwards as is. At minimum `model` and
 `code_version` (a git sha), so "did this start when we switched models or shipped that build?"
